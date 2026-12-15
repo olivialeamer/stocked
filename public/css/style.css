@@ -877,6 +877,35 @@ html.arrive.from-freezer body::before { background: #e3eef0; }
 .section-heading { text-align: center; margin: 0 0 0.4rem; }
 .section-heading h2 { font-size: 2.6rem; }
 
+/* home: the kitchen floor runs on under the fridge, through "Did it work?" */
+.hero:has(+ .below) .floor { visibility: hidden; }
+.hero + .below {
+  --floor-top: calc(110 * var(--u));
+  position: relative;
+  z-index: 1;
+  max-width: none;
+  margin-top: calc(-1 * var(--floor-top));
+  padding: calc(var(--floor-top) + 1.2rem) 1.25rem 3.5rem;
+  border-top: max(4px, calc(9 * var(--u))) solid #8a5a42;
+  background:
+    repeating-linear-gradient(118deg, transparent 0 calc(96 * var(--u)), rgba(122, 74, 52, 0.75) calc(96 * var(--u)) calc(100 * var(--u))),
+    repeating-linear-gradient(118deg, transparent 0 calc(41 * var(--u)), rgba(122, 74, 52, 0.25) calc(41 * var(--u)) calc(43 * var(--u))),
+    #bd8958;
+}
+.hero + .below > section { max-width: 68rem; margin: 0 auto; }
+/* the heading sits on a cream sign so it reads on the wood */
+.hero + .below .section-heading h2 {
+  display: inline-block;
+  margin: 0;
+  padding: 0.15em 0.9em 0.25em;
+  background: #fffbea;
+  border: 3px solid #5c1530;
+  border-radius: 6px;
+  box-shadow: 4px 5px 0 rgba(59, 42, 37, 0.25);
+  transform: rotate(-1deg);
+}
+.hero + .below .recipe-cards { margin-top: 2rem; }
+
 /* ---- phones and portrait screens: stack the card, note and fridge ---- */
 @media (max-width: 56rem), (max-aspect-ratio: 4/5) {
   .hero { display: block; min-height: 0; padding: 1.4rem 1rem 0; }
@@ -894,6 +923,7 @@ html.arrive.from-freezer body::before { background: #e3eef0; }
   .sticky-note { left: auto; right: 6px; top: auto; bottom: calc(-150 * var(--u)); }
   .fridge-corner { position: relative; left: auto; top: auto; margin-bottom: calc(-60 * var(--u)); }
   .floor { position: relative; height: 46px; }
+  .hero + .below { --floor-top: 46px; }
 }
 
 /* ---- Takeaways slide ---- */
@@ -1052,7 +1082,7 @@ body:has(#budget-bar:not(.hidden)) .to-top { bottom: calc(5.6rem + env(safe-area
   .card-stack:has(.line-text) .card-top h1 { font-size: calc(var(--lh) * 1.7); }
   .card-stack:has(.line-text) .three-lines dt { font-size: calc(var(--lh) * 1.18); }
   .card-stack:has(.line-text) .index-card .line-text { font-size: calc(var(--lh) * 0.64); }
-  .card-stack:has(.line-text) .sticky-note { left: calc(838 * var(--u)); top: calc(560 * var(--u)); width: calc(196 * var(--u)); height: calc(180 * var(--u)); font-size: calc(36 * var(--u)); transform: rotate(3deg); }
+  .card-stack:has(.line-text) .sticky-note { left: auto; top: auto; right: calc(-124 * var(--u)); bottom: calc(-22 * var(--u)); width: calc(196 * var(--u)); height: calc(180 * var(--u)); font-size: calc(36 * var(--u)); transform: rotate(3deg); }
 }
 .own-words { margin: 0; font-size: 1rem; line-height: 1.6; color: var(--ink); }
 ul.own-words { padding-left: 1.2rem; }
