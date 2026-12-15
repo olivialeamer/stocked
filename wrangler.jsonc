@@ -1,8 +1,8 @@
 {
   // Cloudflare Workers configuration.
-  // "name" must match the Worker name in the Cloudflare dashboard ("networking").
+  // "name" must match the Worker name in the Cloudflare dashboard ("stocked").
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "networking",
+  "name": "stocked",
   "main": "src/worker.js",
   "compatibility_date": "2025-11-01",
 

@@ -2,7 +2,7 @@
 
 BMIS 235 final project by Olivia Leamer. A grocery list planner for college students on a tight weekly budget.
 
-Live site: https://networking.oleamer.workers.dev
+Live site: https://stocked.oleamer.workers.dev
 
 ## How it's built
 
